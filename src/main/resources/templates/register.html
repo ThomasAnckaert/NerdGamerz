@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NerdGamerz</title>
+
+    <style>
+
+        .register-page { width: 100%; display: flex; justify-content: center; }
+
+        .register-container {
+            width: 100%; max-width: 590px; padding: 35px; background: #111111;
+            border: 1px solid #1aff66; border-radius: 12px;
+            box-shadow: 0 0 15px rgba(26, 255, 102, 0.15), 0 0 40px rgba(26, 255, 102, 0.05);
+        }
+
+        .register-title {
+            margin: 0 0 30px; text-align: center; color: #1aff66; font-size: 30px; font-weight: bold;
+            text-shadow: 0 0 6px rgba(26, 255, 102, 0.6);
+        }
+
+        .register-form { width: 100%; }
+        .register-row { display: flex; gap: 18px; }
+        .register-group { width: 100%; margin-bottom: 18px; }
+        .register-group label { display: block; margin-bottom: 7px; color: #cccccc; font-size: 14px; font-weight: bold; }
+
+        .register-group input {
+            width: 100%; padding: 11px 13px; background: #080808; color: #ffffff; border: 1px solid #333333;
+            border-radius: 6px; font-size: 15px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .register-group input:focus { border-color: #1aff66; box-shadow: 0 0 7px rgba(26, 255, 102, 0.4); }
+
+        .register-error {
+            width: 100%; margin-bottom: 18px; padding: 10px; background: #210b0b; color: #ff5555;
+            border: 1px solid #ff3333; border-radius: 6px; text-align: center; font-size: 14px;
+        }
+
+        .register-button {
+            width: 100%; padding: 12px; background: #1aff66; color: #000000; border: none; border-radius: 6px;
+            font-size: 15px; font-weight: bold; cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+        .register-button:hover { background: #33ff7a; box-shadow: 0 0 10px rgba(26, 255, 102, 0.6), 0 0 20px rgba(26, 255, 102, 0.2); transform: translateY(-2px); }
+        .register-button:active { transform: translateY(0); }
+
+        .register-login-link {
+            display: block; margin-top: 25px; text-align: center; color: #1aff66; text-decoration: none; font-size: 14px;
+            transition: color 0.2s, text-shadow 0.2s;
+        }
+        .register-login-link:hover { color: #66ff99; text-decoration: underline; text-shadow: 0 0 6px rgba(26, 255, 102, 0.5); }
+
+        @media (max-width: 600px) {
+            .register-row { flex-direction: column; gap: 0; }
+            .register-container { padding: 25px; }
+            .register-title { font-size: 26px; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="register-page">
+
+    <div class="register-container">
+
+        <h2 class="register-title" th:text="#{register}"></h2>
+
+        <form id="register"
+              class="register-form"
+              method="POST"
+              th:action="@{/register}"
+              th:object="${user}">
+
+            <div class="register-row">
+
+                <div class="register-group">
+                    <label for="firstname" th:text="#{firstname}"></label>
+                    <input id="firstname" type="text" th:field="*{firstname}" />
+                </div>
+
+                <div class="register-group">
+                    <label for="lastname" th:text="#{lastname}"></label>
+                    <input id="lastname" type="text" th:field="*{lastname}" />
+                </div>
+
+            </div>
+
+            <div class="register-group">
+                <label for="email" th:text="#{email}"></label>
+                <input id="email" type="text" th:field="*{email}" />
+            </div>
+
+            <div class="register-group">
+                <label for="phone" th:text="#{phone}"></label>
+                <input id="phone" type="text" th:field="*{phone}" />
+            </div>
+
+            <div class="register-group">
+                <label for="deliveryAddress" th:text="#{deliveryAddress}"></label>
+                <input id="deliveryAddress" type="text" th:field="*{deliveryAddress}" />
+            </div>
+
+            <div class="register-group">
+                <label for="password" th:text="#{password}"></label>
+                <input id="password" type="password" th:field="*{password}" />
+            </div>
+
+            <div class="register-group">
+                <label for="passwordConfirm" th:text="#{passwordConfirm}"></label>
+                <input id="passwordConfirm" type="password" th:field="*{passwordConfirm}" />
+            </div>
+
+            <div class="register-error" th:if="${error != null}" th:text="${error}"></div>
+
+            <input type="submit" class="register-button" th:value="#{registerButton}"/>
+
+        </form>
+
+        <a th:href="@{/login}" class="register-login-link" th:text="#{alreadyRegistered}"></a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

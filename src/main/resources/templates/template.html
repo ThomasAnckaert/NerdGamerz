@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>NerdGamerz</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080808;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            min-height: 70px;
+            background: #0d0d0d;
+            border-bottom: 1px solid #1aff66;
+            display: flex;
+            align-items: center;
+            padding: 10px 35px;
+            gap: 10px;
+            box-shadow: 0 2px 15px rgba(26, 255, 102, 0.12);
+            flex-wrap: wrap;
+        }
+
+        .navbar .logo {
+            margin-right: auto;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        #homebutton {
+            color: #1aff66;
+            text-decoration: none;
+            text-shadow: 0 0 5px rgba(26, 255, 102, 0.5);
+            transition: color 0.2s, text-shadow 0.2s;
+        }
+
+        #homebutton:hover {
+            color: #66ff99;
+            text-decoration: none;
+            text-shadow: 0 0 8px rgba(26, 255, 102, 0.8);
+        }
+
+        .navbar form {
+            margin: 0;
+        }
+
+        .logout-button {
+            padding: 9px 14px;
+            border-radius: 6px;
+            border: 1px solid #333333;
+            background: #151515;
+            color: #cccccc;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+
+        .logout-button:hover {
+            background: #1aff66;
+            border-color: #1aff66;
+            color: #000000;
+            box-shadow: 0 0 8px rgba(26, 255, 102, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .language-dropdown {
+            position: relative;
+        }
+
+        .language-button {
+            padding: 9px 14px;
+            border-radius: 6px;
+            border: 1px solid #333333;
+            background: #151515;
+            color: #cccccc;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .language-button:hover {
+            background: #1aff66;
+            border-color: #1aff66;
+            color: #000000;
+            box-shadow: 0 0 8px rgba(26, 255, 102, 0.5);
+        }
+
+        .language-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 100%;
+            background: #151515;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            overflow: hidden;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .language-menu.active {
+            display: block;
+        }
+
+        .language-menu form {
+            width: 100%;
+            margin: 0;
+        }
+
+        .language-option {
+            width: 100%;
+            padding: 9px 14px;
+            border: none;
+            background: #151515;
+            color: #cccccc;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .language-option:hover {
+            background: #1aff66;
+            color: #000000;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        .content-card {
+            background: #111111;
+            border: 1px solid #222222;
+            border-radius: 12px;
+            padding: 30px;
+            min-height: 500px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .content-card:hover {
+            border-color: #1aff66;
+            box-shadow: 0 0 15px rgba(26, 255, 102, 0.08);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            color: #555555;
+            font-size: 0.85rem;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer span {
+            color: #1aff66;
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                padding: 12px 20px;
+                justify-content: center;
+            }
+
+            .navbar .logo {
+                width: 100%;
+                margin-right: 0;
+                text-align: center;
+                margin-bottom: 5px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                gap: 7px;
+            }
+
+            .logout-button,
+            .language-button {
+                padding: 8px 10px;
+                font-size: 0.8rem;
+            }
+
+            .page-container {
+                margin: 20px auto;
+                padding: 0 15px;
+            }
+
+            .content-card {
+                padding: 20px;
+                min-height: 400px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <!-- LOGO -->
+    <div class="logo">
+        <a href="/NerdGamerz/" id="homebutton">
+            NeRD G@mErZ 🐸🥸🦖
+        </a>
+    </div>
+
+
+    <!-- LANGUE -->
+    <div class="language-dropdown">
+
+        <button type="button"
+                class="language-button"
+                onclick="toggleLanguageMenu()"
+                th:text="#{languageButton}">Langue</button>
+
+        <div id="languageMenu" class="language-menu">
+
+            <!-- FRANÇAIS -->
+            <form method="get" action="">
+                <input type="hidden" name="language" value="fr">
+                <button type="submit" class="language-option" th:text="#{languageButtonFr}">FR</button>
+            </form>
+
+            <!-- ENGLISH -->
+            <form method="get" action="">
+                <input type="hidden" name="language" value="en">
+                <button type="submit" class="language-option" th:text="#{languageButtonEn}">EN</button>
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ENTREPRISE -->
+    <form method="get" action="/NerdGamerz/company">
+        <button type="submit" class="logout-button" th:text="#{company}">Entreprise</button>
+    </form>
+
+
+    <!-- LOGIN / LOGOUT -->
+    <form th:if="${loggedUser != null}"
+          method="post"
+          th:action="@{/logout}"
+          class="logout-form">
+        <button type="submit" class="logout-button" th:text="#{logout}">Logout</button>
+    </form>
+
+    <form th:unless="${loggedUser != null}"
+          method="get"
+          th:action="@{/login}"
+          class="logout-form">
+        <button type="submit" class="logout-button" th:text="#{login}">Login</button>
+    </form>
+
+
+    <!-- PROFIL -->
+    <form th:if="${loggedUser != null}" method="get" action="/NerdGamerz/editProfile">
+        <button type="submit" class="logout-button" th:text="#{profile}">Profil</button>
+    </form>
+
+
+    <!-- PANIER -->
+    <form method="get" action="/NerdGamerz/cart" class="logout-form">
+        <button type="submit" class="logout-button" th:text="#{cart}">Panier</button>
+    </form>
+
+</header>
+
+
+<!-- CONTENU (rempli par chaque page via layout:decorate) -->
+<main class="page-container">
+
+    <section class="content-card" layout:fragment="content">
+        <!-- contenu spécifique injecté ici -->
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    © 2026 — <span>NerdGamerz</span>
+</footer>
+
+
+<script>
+
+    function toggleLanguageMenu() {
+        const menu = document.getElementById("languageMenu");
+        menu.classList.toggle("active");
+    }
+
+    document.addEventListener("click", function(event) {
+        const dropdown = document.querySelector(".language-dropdown");
+        const menu = document.getElementById("languageMenu");
+        if (!dropdown.contains(event.target)) {
+            menu.classList.remove("active");
+        }
+    });
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    key-store: classpath:nerdgamerz.p12
+    key-store-type: PKCS12
+    key-store-password: nerdgamerz
+    key-alias: nerdgamerz
+
+  servlet:
+    context-path: /NerdGamerz
+    encoding:
+      enabled: true
+      charset: UTF-8
+      force: true
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nerdbase
+    username: postgre
+    password: tttttt
+    driver-class-name: org.postgresql.Driver
+
+paypal:
+  clientId: BAA1OUBf_no3anNFp4S3_ZiVWO_883H7naWqpDbaMPwK-r2jaB5wWWjoRsPOz5x-TNf8TJLn8E3wQqAMxg
+  clientSecret: ELY6VskGeSMXRHuTz_UAuzkbV48PJsq5QU9rSbEPqR4U3Cj19_E3ffaYyHX_yApH7WXSBlXIQ589VBQP
+  mode: sandbox

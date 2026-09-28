@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>compteur</title>
+</head>
+<body>
+    <form id="form" method="post" th:action="@{/compteur}">
+        <p th:text="${nb}"></p>
+        <button type="submit">add</button>
+    </form>
+</body>
+</html>

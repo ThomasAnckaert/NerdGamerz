@@ -1,0 +1,235 @@
+CREATE DATABASE IF NOT EXISTS nerdbase;
+USE nerdbase;
+
+DROP TABLE IF EXISTS cart_line;
+DROP TABLE IF EXISTS cart;
+DROP TABLE IF EXISTS produits;
+DROP TABLE IF EXISTS categories;
+DROP TABLE IF EXISTS brands;
+DROP TABLE IF EXISTS promocode;
+DROP TABLE IF EXISTS traductions;
+DROP TABLE IF EXISTS user;
+
+
+CREATE TABLE user (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    firstname VARCHAR(255),
+    lastname VARCHAR(255),
+    password VARCHAR(255),
+    email VARCHAR(255),
+    phone VARCHAR(255),
+    delivery_address VARCHAR(255),
+    enabled BOOLEAN DEFAULT TRUE
+);
+
+insert into user(firstname, lastname, `password`, email, phone, delivery_address)
+values('gerard', 'boule', '$2a$12$281hSMXVOkvCGeDsF7dgduUzRZ6jO.mLRNAGULLSQdbPu7Mw.mx9.', 'gerard.boule@gmail.com', '0000 00 00 00', 'Rue de la Boule 0'); -- Password = boule
+
+CREATE TABLE traductions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    label_en VARCHAR(255),
+    label_fr VARCHAR(255)
+);
+
+INSERT INTO traductions(label_en, label_fr)
+VALUES
+('Processors', 'Processeurs'),
+('Graphics cards', 'Cartes graphique'),
+('Case fans', 'Ventilateurs'),
+('Motherboards', 'Cartes mère');
+
+INSERT INTO traductions(label_en, label_fr)
+VALUES
+('Intel core I7', 'Intel core I7'),
+('Ryzen 5', 'Ryzen 5');
+
+INSERT INTO traductions(label_en, label_fr)
+VALUES
+(
+    'A powerful and reliable processor, ideal for gaming, multitasking and demanding applications.',
+    'Un processeur puissant et fiable, idéal pour le gaming, le multitâche et les applications exigeantes.'
+),
+(
+    'A versatile processor offering excellent performance for gaming, everyday tasks and multitasking.',
+    'Un processeur polyvalent offrant d’excellentes performances pour le gaming, les tâches quotidiennes et le multitâche.'
+);
+
+INSERT INTO traductions(label_en, label_fr)
+VALUES
+(
+    'Graphic card Mvidia 10060.3 GPX no copyright edition GAMING +',
+    'Carte graphique MVidia 10060.3 édition sans droits d auteur GAMING +'
+),
+(
+    'Graphic card AMP xXNeon_Dark_PrimalXx15 chicken wings golden edition',
+    'Carte graphique AMP xXNeon_Dark_PrimalXx15 aile de pooulet édition dorée'
+);
+
+INSERT INTO traductions(label_en, label_fr)
+VALUES
+(
+    'A high-performance graphics card designed for smooth gaming and demanding applications.',
+    'Une carte graphique haute performance conçue pour le gaming fluide et les applications exigeantes.'
+),
+(
+    'A unique graphics card with a distinctive golden design, perfect for gamers looking for both performance and style.',
+    'Une carte graphique unique au design doré distinctif, parfaite pour les joueurs recherchant à la fois performance et style.'
+);
+
+INSERT INTO traductions(label_en, label_fr)
+VALUES
+(
+    'CorsR gigamax fan 3500 super cool & effective critical hit edition',
+    'Ventilateur CorsR gigamax 3500 super frais & efficace édition coup critique'
+),
+(
+    'StayQuiet shh fan no sound 100% no scam',
+    'Ventilateur chut StayQuiet sans son 100% pas d arnaque'
+);
+
+INSERT INTO traductions(label_en, label_fr)
+VALUES
+(
+    'A powerful and efficient cooling fan designed to keep your components cool, even during demanding use.',
+    'Un ventilateur puissant et efficace conçu pour garder vos composants au frais, même lors d’une utilisation intensive.'
+),
+(
+    'An ultra-quiet cooling fan designed for silent operation and a peaceful computing experience.',
+    'Un ventilateur ultra-silencieux conçu pour fonctionner sans bruit et offrir une expérience informatique paisible.'
+);
+
+INSERT INTO traductions(label_en, label_fr)
+VALUES
+(
+    'MegaByte Motherboard 105% less consumption sun-powered limited edition',
+    'Carte mère MegaByte 105% moins de consommation édition limitée alimentée à l énergie solaire'
+),
+(
+    'ASAS Motherboard turbo cradosaur 6000 theorycraft B',
+    'Carte mère ASAS turbo cradosaur 6000 théorisation B'
+);
+
+INSERT INTO traductions(label_en, label_fr)
+VALUES
+(
+    'An energy-efficient motherboard designed to reduce power consumption while providing reliable performance.',
+    'Une carte mère économe en énergie conçue pour réduire la consommation électrique tout en offrant des performances fiables.'
+),
+(
+    'A high-performance motherboard designed for advanced configurations and ambitious theorycrafting.',
+    'Une carte mère haute performance conçue pour les configurations avancées et le theorycrafting ambitieux.'
+);
+
+
+CREATE TABLE categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    traduction_id INT,
+    FOREIGN KEY (traduction_id) REFERENCES traductions(id)
+);
+
+INSERT INTO categories(traduction_id)
+VALUES
+(1),
+(2),
+(3),
+(4);
+
+
+CREATE TABLE brands (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    label VARCHAR(255)
+);
+
+INSERT INTO brands(label)
+VALUES
+('Incel'),
+('AMP'),
+('Mvidia'),
+('MegaByte'),
+('ASAS'),
+('CorsR'),
+('StayQuiet');
+
+
+CREATE TABLE produits (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    prix NUMERIC(6,2),
+    traduction_id INT,
+    categorie_id INT,
+    stock INT,
+    brand_id INT,
+    description_id INT,
+
+    FOREIGN KEY (traduction_id) REFERENCES traductions(id),
+    FOREIGN KEY (categorie_id) REFERENCES categories(id),
+    FOREIGN KEY (brand_id) REFERENCES brands(id),
+    FOREIGN KEY (description_id) REFERENCES traductions(id)
+);
+
+INSERT INTO produits(
+    prix,
+    traduction_id,
+    categorie_id,
+    stock,
+    brand_id,
+    description_id
+)
+VALUES
+(200, 5, 1, 30, 1, 7),
+(135.25, 6, 1, 7, 2, 8),
+(700, 9, 2, 20, 2, 11),
+(1000, 10, 2, 50, 3, 12),
+(45, 13, 3, 80, 6, 15),
+(720, 14, 3, 5, 7, 16),
+(300, 17, 4, 50, 4, 19),
+(210, 18, 4, 2, 5, 20);
+
+
+CREATE TABLE promocode (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code_label VARCHAR(255) UNIQUE,
+    promotion NUMERIC(4,2)
+);
+
+INSERT INTO promocode(code_label, promotion)
+VALUES
+('boule', 0.1),
+('eluob', 1.1);
+
+SELECT * FROM promocode;
+
+
+CREATE TABLE cart (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT,
+    is_paid BOOLEAN DEFAULT FALSE,
+    promocode INT,
+
+    FOREIGN KEY (customer_id) REFERENCES user(id),
+    FOREIGN KEY (promocode) REFERENCES promocode(id)
+);
+
+INSERT INTO cart(customer_id)
+VALUES
+(1);
+
+CREATE TABLE cart_line (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    stock INT,
+    prix NUMERIC(6,2),
+    product_id INT,
+    cart_id INT,
+
+    FOREIGN KEY (product_id) REFERENCES produits(id),
+    FOREIGN KEY (cart_id) REFERENCES cart(id)
+);
+
+INSERT INTO cart_line(
+    stock,
+    prix,
+    product_id,
+    cart_id
+)
+VALUES
+(2, 400, 1, 1),
+(1, 700, 3, 1);

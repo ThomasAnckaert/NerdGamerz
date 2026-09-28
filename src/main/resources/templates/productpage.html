@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template}">
+
+<head><title>NerdGamerz — Produit</title></head>
+
+<body>
+<div layout:fragment="content">
+
+    <style>
+
+        .product-page { width: 100%; max-width: 1100px; margin: 0 auto; }
+
+        .product-header { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid #292929; }
+        .product-category { display: inline-block; margin-bottom: 8px; color: #1aff66; font-size: 0.85rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+        .product-header h1 { margin: 0; color: #ffffff; font-size: 2.4rem; text-shadow: 0 0 8px rgba(26, 255, 102, 0.15); }
+        .product-brand { margin-top: 8px; color: #777777; font-size: 1rem; }
+        .product-brand strong { color: #aaaaaa; }
+
+        .product-container {
+            display: grid; grid-template-columns: 1fr; background: #151515; border: 1px solid #292929; border-radius: 14px;
+            overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .product-container:hover { border-color: rgba(26, 255, 102, 0.6); box-shadow: 0 0 20px rgba(26, 255, 102, 0.08); }
+
+        .product-content { padding: 35px; }
+
+        .product-description { margin-bottom: 30px; }
+        .section-title { margin: 0 0 12px 0; color: #ffffff; font-size: 1.1rem; }
+        .product-description p { margin: 0; color: #999999; line-height: 1.7; font-size: 0.95rem; }
+
+        .product-details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px; }
+        .detail-box { padding: 16px; background: #0d0d0d; border: 1px solid #292929; border-radius: 8px; }
+        .detail-label { display: block; margin-bottom: 6px; color: #666666; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .detail-value { color: #dddddd; font-weight: bold; }
+
+        .purchase-section { padding-top: 25px; border-top: 1px solid #292929; }
+
+        .product-price { margin-bottom: 20px; }
+        .price-label { display: block; margin-bottom: 5px; color: #777777; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .product-price strong { color: #1aff66; font-size: 2.2rem; text-shadow: 0 0 8px rgba(26, 255, 102, 0.25); }
+
+        .stock-info { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; color: #888888; font-size: 0.9rem; }
+        .stock-indicator { width: 8px; height: 8px; border-radius: 50%; background: #1aff66; box-shadow: 0 0 8px rgba(26, 255, 102, 0.6); }
+        .stock-value { color: #1aff66; font-weight: bold; }
+
+        .add-cart-form { display: flex; align-items: center; gap: 15px; margin: 0; flex-wrap: wrap; }
+        .quantity-label { display: flex; align-items: center; gap: 10px; color: #cccccc; font-weight: bold; }
+        .quantity-input {
+            width: 75px; padding: 11px; border-radius: 7px; border: 1px solid #333333; background: #0d0d0d; color: #ffffff;
+            text-align: center; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .quantity-input:focus { border-color: #1aff66; box-shadow: 0 0 8px rgba(26, 255, 102, 0.2); }
+
+        .add-button {
+            padding: 12px 25px; border-radius: 7px; border: 1px solid #1aff66; background: #1aff66; color: #000000;
+            font-weight: bold; cursor: pointer; transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+        .add-button:hover { background: #66ff99; box-shadow: 0 0 15px rgba(26, 255, 102, 0.4); transform: translateY(-2px); }
+        .add-button:active { transform: translateY(0); }
+
+        .back-link { display: inline-block; margin-top: 25px; color: #777777; text-decoration: none; transition: color 0.2s; }
+        .back-link:hover { color: #1aff66; text-decoration: none; }
+
+        @media (max-width: 600px) {
+            .product-page { width: 100%; }
+            .product-header h1 { font-size: 1.8rem; }
+            .product-content { padding: 25px; }
+            .product-details { grid-template-columns: 1fr; }
+            .add-cart-form { flex-direction: column; align-items: stretch; }
+            .quantity-label { justify-content: space-between; }
+            .quantity-input { width: 80px; }
+            .add-button { width: 100%; }
+        }
+
+    </style>
+
+
+    <div class="product-page">
+
+        <div class="product-header">
+            <span class="product-category" th:text="${product.categorie.traduction.label}"></span>
+            <h1 th:text="${product.label.label}"></h1>
+            <div class="product-brand">
+                <span th:text="#{brand}"></span> :
+                <strong th:text="${product.brand.label}"></strong>
+            </div>
+        </div>
+
+
+        <div class="product-container">
+            <div class="product-content">
+
+                <div class="product-description">
+                    <h2 class="section-title">Description</h2>
+                    <p th:text="${product.description.label}"></p>
+                </div>
+
+                <div class="product-details">
+
+                    <div class="detail-box">
+                        <span class="detail-label" th:text="#{categorieFullMaj}"></span>
+                        <span class="detail-value" th:text="${product.categorie.traduction.label}"></span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="detail-label" th:text="#{brandFullMaj}"></span>
+                        <span class="detail-value" th:text="${product.brand.label}"></span>
+                    </div>
+
+                </div>
+
+                <div class="purchase-section">
+
+                    <div class="product-price">
+                        <span class="price-label" th:text="#{prix}"></span>
+                        <strong th:text="${product.prix} + ' €'"></strong>
+                    </div>
+
+                    <div class="stock-info">
+                        <span class="stock-indicator"></span>
+                        <span th:text="#{stockAvailable}"></span> :
+                        <span class="stock-value" th:text="${product.stock}"></span>
+                    </div>
+
+                    <form th:action="@{'/products/add/' + ${product.id}}" method="post" class="add-cart-form">
+
+                        <label class="quantity-label">
+                            <span th:text="#{quantity}"></span> :
+                            <input type="number" name="quantity" value="1" min="1" th:max="${product.stock}" class="quantity-input"/>
+                        </label>
+
+                        <button type="submit" class="add-button" th:text="#{addtocart}"></button>
+
+                    </form>
+
+                </div>
+
+                <a th:href="@{/}" class="back-link" th:text="#{comebackHomePage}"></a>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

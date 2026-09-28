@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template}">
+
+<head><title>NerdGamerz — Entreprise</title></head>
+
+<body>
+<div layout:fragment="content">
+
+    <style>
+
+        .company-hero {
+            text-align: center;
+            padding: 60px 20px 70px;
+            background: radial-gradient(circle at 50% 20%, rgba(26, 255, 102, 0.12), transparent 50%);
+            border-bottom: 1px solid #222222;
+        }
+
+        .company-logo { font-size: 3.5rem; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin-bottom: 20px; }
+        .company-logo span { color: #1aff66; text-shadow: 0 0 10px rgba(26, 255, 102, 0.4); }
+        .company-hero h1 { font-size: 2rem; color: #ffffff; margin-bottom: 20px; }
+        .company-hero p { max-width: 750px; margin: auto; color: #999999; line-height: 1.7; font-size: 1.05rem; }
+
+        .company-container { width: 100%; padding: 60px 20px; }
+
+        .company-about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .company-about-text h2 { color: #1aff66; font-size: 1.8rem; margin-bottom: 20px; }
+        .company-about-text p { color: #aaaaaa; line-height: 1.8; margin-bottom: 15px; }
+        .company-about-text strong { color: #ffffff; }
+
+        .company-card {
+            background: #151515; border: 1px solid #292929; border-radius: 12px; padding: 30px;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+        .company-card:hover { border-color: #1aff66; box-shadow: 0 0 15px rgba(26, 255, 102, 0.08); transform: translateY(-3px); }
+        .company-card h3 { color: #ffffff; margin-bottom: 20px; font-size: 1.3rem; }
+        .company-card ul { list-style: none; }
+        .company-card li { padding: 13px 0; border-bottom: 1px solid #292929; color: #aaaaaa; }
+        .company-card li:last-child { border-bottom: none; }
+        .company-card li::before { content: "✓"; color: #1aff66; font-weight: bold; margin-right: 10px; }
+
+        .company-section-title { text-align: center; color: #ffffff; font-size: 2rem; margin-bottom: 10px; }
+        .company-section-subtitle { text-align: center; color: #777777; margin-bottom: 40px; }
+
+        .company-products {
+            background: #0d0d0d; border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a;
+            margin: 0 -30px; padding: 60px 30px;
+        }
+
+        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .product-card {
+            background: #151515; border: 1px solid #292929; border-radius: 10px; padding: 30px 20px; text-align: center;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+        .product-card:hover { transform: translateY(-5px); border-color: #1aff66; box-shadow: 0 0 12px rgba(26, 255, 102, 0.08); }
+        .product-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .product-card h3 { color: #ffffff; margin-bottom: 10px; }
+        .product-card p { color: #888888; line-height: 1.5; font-size: 0.9rem; }
+
+        .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .value-card {
+            text-align: center; padding: 30px; background: #151515; border: 1px solid #292929; border-radius: 10px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .value-card:hover { transform: translateY(-4px); border-color: #1aff66; }
+        .value-card h3 { color: #1aff66; margin: 15px 0 10px; }
+        .value-card p { color: #888888; line-height: 1.6; }
+
+        .company-cta {
+            text-align: center; padding: 60px 20px;
+            background: radial-gradient(circle at center, rgba(26, 255, 102, 0.08), transparent 60%);
+            border-top: 1px solid #222222;
+        }
+        .company-cta h2 { color: #ffffff; font-size: 2rem; margin-bottom: 15px; }
+        .company-cta p { color: #888888; margin-bottom: 25px; }
+
+        .cta-button {
+            display: inline-block; padding: 12px 25px; border-radius: 7px; border: 1px solid #1aff66;
+            background: #1aff66; color: #000000; text-decoration: none; font-weight: bold;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+        .cta-button:hover { background: #66ff99; color: #000000; box-shadow: 0 0 12px rgba(26, 255, 102, 0.4); transform: translateY(-2px); }
+
+        @media (max-width: 900px) {
+            .company-about { grid-template-columns: 1fr; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .values { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .company-logo { font-size: 2.5rem; }
+            .company-hero h1 { font-size: 1.5rem; }
+            .product-grid { grid-template-columns: 1fr; }
+            .company-products { margin: 0 -20px; padding: 50px 20px; }
+        }
+
+    </style>
+
+    <section class="company-hero">
+        <div class="company-logo">Nerd<span>Gamerz</span></div>
+        <h1 th:text="#{companyHeroTitle}">Titre</h1>
+        <p th:text="#{companyHeroDescription}">Description</p>
+    </section>
+
+    <section class="company-container">
+        <div class="company-about">
+
+            <div class="company-about-text">
+                <h2 th:text="#{companyAboutTitle}">À propos</h2>
+                <p th:text="#{companyAboutText1}"></p>
+                <p th:text="#{companyAboutText2}"></p>
+                <p th:text="#{companyAboutText3}"></p>
+            </div>
+
+            <div class="company-card">
+                <h3 th:text="#{companyWhyTitle}">Pourquoi nous</h3>
+                <ul>
+                    <li th:text="#{companyWhy1}"></li>
+                    <li th:text="#{companyWhy2}"></li>
+                    <li th:text="#{companyWhy3}"></li>
+                    <li th:text="#{companyWhy4}"></li>
+                    <li th:text="#{companyWhy5}"></li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="company-products">
+
+        <h2 class="company-section-title" th:text="#{companySpecialtyTitle}"></h2>
+        <p class="company-section-subtitle" th:text="#{companySpecialtySubtitle}"></p>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <div class="product-icon">🧠</div>
+                <h3 th:text="#{companyProcessorTitle}"></h3>
+                <p th:text="#{companyProcessorDescription}"></p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🎮</div>
+                <h3 th:text="#{companyGraphicsTitle}"></h3>
+                <p th:text="#{companyGraphicsDescription}"></p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">💾</div>
+                <h3 th:text="#{companyMemoryTitle}"></h3>
+                <p th:text="#{companyMemoryDescription}"></p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">⚙️</div>
+                <h3 th:text="#{companyComponentsTitle}"></h3>
+                <p th:text="#{companyComponentsDescription}"></p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="company-container">
+
+        <h2 class="company-section-title" th:text="#{companyValuesTitle}"></h2>
+        <p class="company-section-subtitle" th:text="#{companyValuesSubtitle}"></p>
+
+        <div class="values">
+
+            <div class="value-card">
+                <div class="product-icon">🚀</div>
+                <h3 th:text="#{companyPerformanceTitle}"></h3>
+                <p th:text="#{companyPerformanceDescription}"></p>
+            </div>
+
+            <div class="value-card">
+                <div class="product-icon">💡</div>
+                <h3 th:text="#{companyExpertiseTitle}"></h3>
+                <p th:text="#{companyExpertiseDescription}"></p>
+            </div>
+
+            <div class="value-card">
+                <div class="product-icon">🎯</div>
+                <h3 th:text="#{companyPassionTitle}"></h3>
+                <p th:text="#{companyPassionDescription}"></p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="company-cta">
+        <h2 th:text="#{companyCtaTitle}"></h2>
+        <p th:text="#{companyCtaDescription}"></p>
+        <a href="/NerdGamerz" class="cta-button" th:text="#{companyCtaButton}"></a>
+    </section>
+
+</div>
+</body>
+</html>

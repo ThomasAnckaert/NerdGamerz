@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - NerdGamerz</title>
+
+    <style>
+
+        .login-page { width: 100%; display: flex; justify-content: center; }
+
+        .login-container {
+            width: 100%; max-width: 420px; padding: 35px; background: #111111;
+            border: 1px solid #1aff66; border-radius: 12px;
+            box-shadow: 0 0 15px rgba(26, 255, 102, 0.15), 0 0 40px rgba(26, 255, 102, 0.05);
+        }
+
+        .login-title {
+            margin: 0 0 30px; text-align: center; color: #1aff66; font-size: 30px; font-weight: bold;
+            text-shadow: 0 0 6px rgba(26, 255, 102, 0.6);
+        }
+
+        .login-form { width: 100%; }
+        .login-group { width: 100%; margin-bottom: 20px; }
+        .login-group label { display: block; margin-bottom: 8px; color: #cccccc; font-size: 14px; font-weight: bold; }
+
+        .login-group input {
+            width: 100%; box-sizing: border-box; padding: 12px 14px; background: #080808 !important;
+            color: #ffffff !important; border: 1px solid #333333; border-radius: 6px; font-size: 15px; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .login-group input:-webkit-autofill,
+        .login-group input:-webkit-autofill:hover,
+        .login-group input:-webkit-autofill:focus,
+        .login-group input:-webkit-autofill:active {
+            background-color: #080808 !important;
+            -webkit-box-shadow: 0 0 0 1000px #080808 inset !important;
+            box-shadow: 0 0 0 1000px #080808 inset !important;
+            -webkit-text-fill-color: #ffffff !important;
+            color: #ffffff !important;
+            border: 1px solid #333333 !important;
+            caret-color: #ffffff;
+        }
+
+        .login-group input:-moz-autofill {
+            background-color: #080808 !important; color: #ffffff !important;
+            box-shadow: 0 0 0 1000px #080808 inset !important;
+        }
+
+        .login-group input:focus { border-color: #1aff66; box-shadow: 0 0 7px rgba(26, 255, 102, 0.4); }
+
+        .login-error {
+            width: 100%; box-sizing: border-box; margin-bottom: 20px; padding: 10px; background: #210b0b;
+            color: #ff5555; border: 1px solid #ff3333; border-radius: 6px; text-align: center; font-size: 14px;
+        }
+
+        .login-button {
+            width: 100%; padding: 12px; background: #1aff66; color: #000000; border: none; border-radius: 6px;
+            font-size: 15px; font-weight: bold; cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+        .login-button:hover { background: #33ff7a; box-shadow: 0 0 10px rgba(26, 255, 102, 0.6), 0 0 20px rgba(26, 255, 102, 0.2); transform: translateY(-2px); }
+        .login-button:active { transform: translateY(0); }
+
+        .login-register-link {
+            display: block; margin-top: 25px; text-align: center; color: #1aff66; text-decoration: none; font-size: 14px;
+            transition: color 0.2s, text-shadow 0.2s;
+        }
+        .login-register-link:hover { color: #66ff99; text-decoration: underline; text-shadow: 0 0 6px rgba(26, 255, 102, 0.5); }
+
+        @media (max-width: 600px) {
+            .login-container { padding: 25px; }
+            .login-title { font-size: 26px; }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+<div class="login-page">
+
+    <div class="login-container">
+
+        <h2 class="login-title" th:text="#{loginTitle}"></h2>
+
+        <form id="loginInfos"
+              class="login-form"
+              method="POST"
+              th:action="@{/login}"
+              th:object="${userLogin}">
+
+            <div class="login-group">
+                <label for="email" th:text="#{email}"></label>
+                <input id="email" type="text" th:field="*{email}" />
+            </div>
+
+            <div class="login-group">
+                <label for="password" th:text="#{password}"></label>
+                <input id="password" type="password" th:field="*{password}" />
+            </div>
+
+            <div class="login-error" th:if="${param.error != null}" th:text="#{loginfailed}"></div>
+
+            <input type="submit" class="login-button" th:value="#{login}"/>
+
+        </form>
+
+        <a th:href="@{/register}" class="login-register-link" th:text="#{donthaveanaccount}"></a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

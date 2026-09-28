@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template}">
+
+<head><title>NerdGamerz — Accueil</title></head>
+
+<body>
+<div layout:fragment="content">
+
+    <div class="homepage-content">
+
+        <div class="welcome-section">
+
+            <h1>
+                <span th:text="#{welcome}"></span>
+                <span class="username" th:if="${loggedUser != null}" th:text="${loggedUser.firstname}"></span>
+            </h1>
+
+            <p th:text="#{discoverProducts}"></p>
+
+            <a th:href="@{/company}" class="company-link" th:text="#{discoverCompany}"></a>
+
+        </div>
+
+
+        <div class="categories-section">
+
+            <h2 th:text="#{categories}"></h2>
+
+            <div class="categories-grid">
+
+                <form th:each="categorie : ${categories}"
+                      method="post"
+                      th:action="@{/products/categorie}"
+                      class="category-form">
+
+                    <button type="submit"
+                            name="categorieId"
+                            th:value="${categorie.id}"
+                            class="category-button">
+
+                        <span class="category-name" th:text="${categorie.traduction.label}"></span>
+                        <span class="category-arrow">→</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <div class="products-section">
+
+            <div class="section-header">
+                <h2 th:text="#{ourProducts}"></h2>
+                <span th:text="#{discoverSelection}"></span>
+            </div>
+
+            <div class="products-grid">
+
+                <a th:each="product : ${products}"
+                   th:href="@{'/products/' + ${product.id}}"
+                   class="product-card">
+
+                    <div class="product-card-content">
+                        <h3 th:text="${product.label.label}"></h3>
+                        <span class="product-link" th:text="#{viewProduct} + ' →'"></span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <style>
+
+        .homepage-content { width: 100%; }
+
+        .welcome-section { text-align: center; margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px solid #292929; }
+        .welcome-section h1 { color: #ffffff; font-size: 2rem; margin-bottom: 12px; }
+        .welcome-section h1::first-letter { color: #1aff66; }
+        .username { color: #1aff66; text-shadow: 0 0 6px rgba(26, 255, 102, 0.3); }
+        .welcome-section p { color: #888888; font-size: 1rem; margin-bottom: 12px; }
+
+        .company-link {
+            display: inline-block; color: #1aff66; font-size: 0.9rem; text-decoration: none;
+            transition: color 0.2s, text-shadow 0.2s, transform 0.2s;
+        }
+        .company-link:hover { color: #66ff99; text-decoration: none; text-shadow: 0 0 7px rgba(26, 255, 102, 0.5); transform: translateY(-1px); }
+
+        .categories-section { margin-bottom: 50px; }
+        .categories-section h2 { color: #1aff66; font-size: 1.5rem; margin-bottom: 20px; }
+
+        .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+        .category-form { margin: 0; }
+
+        .category-button {
+            width: 100%; min-height: 80px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;
+            background: #151515; border: 1px solid #292929; border-radius: 10px; color: #ffffff; font-size: 1rem; font-weight: bold;
+            cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+        .category-button:hover { background: #1aff66; color: #000000; border-color: #1aff66; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(26, 255, 102, 0.2); }
+        .category-name { text-align: left; }
+        .category-arrow { font-size: 1.4rem; color: #1aff66; transition: transform 0.2s, color 0.2s; }
+        .category-button:hover .category-arrow { transform: translateX(5px); color: #000000; }
+
+        .products-section { border-top: 1px solid #292929; padding-top: 35px; }
+        .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 20px; }
+        .section-header h2 { color: #1aff66; font-size: 1.5rem; }
+        .section-header span { color: #666666; font-size: 0.9rem; }
+
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+        .product-card {
+            display: block; text-decoration: none; background: #151515; border: 1px solid #292929; border-radius: 10px;
+            padding: 22px; min-height: 130px; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+        .product-card:hover { text-decoration: none; transform: translateY(-4px); border-color: #1aff66; background: #181818; box-shadow: 0 0 12px rgba(26, 255, 102, 0.08); }
+        .product-card-content { height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+        .product-card h3 { color: #ffffff; font-size: 1rem; line-height: 1.4; }
+        .product-card:hover h3 { color: #1aff66; }
+        .product-link { color: #666666; font-size: 0.85rem; transition: color 0.2s; }
+        .product-card:hover .product-link { color: #1aff66; }
+
+        @media (max-width: 700px) {
+            .section-header { flex-direction: column; gap: 5px; }
+        }
+
+        @media (max-width: 600px) {
+            .welcome-section { margin-bottom: 30px; }
+            .welcome-section h1 { font-size: 1.5rem; }
+            .categories-grid { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: 1fr; }
+        }
+
+    </style>
+
+</div>
+</body>
+</html>

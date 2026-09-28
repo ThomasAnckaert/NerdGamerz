@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template}">
+
+<head>
+    <title>Panier</title>
+</head>
+
+<body>
+<div layout:fragment="content">
+
+    <style>
+
+        .basket-page {
+            width: 100%;
+        }
+
+        .basket-title {
+            color: #1aff66;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 8px rgba(26, 255, 102, 0.25);
+        }
+
+        .cart-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+
+        .cart-item:hover {
+            border-color: #1aff66;
+            box-shadow: 0 0 12px rgba(26, 255, 102, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .product-info { flex: 1; }
+        .product-name { color: #ffffff; font-size: 1.1rem; font-weight: bold; margin-bottom: 6px; }
+        .product-price { color: #1aff66; font-size: 0.95rem; }
+
+        .quantity-form { display: flex; align-items: center; gap: 8px; margin: 0; }
+
+        .quantity-input {
+            width: 70px;
+            padding: 9px;
+            border-radius: 6px;
+            border: 1px solid #333333;
+            background: #0d0d0d;
+            color: #ffffff;
+            text-align: center;
+            outline: none;
+        }
+
+        .quantity-input:focus {
+            border-color: #1aff66;
+            box-shadow: 0 0 6px rgba(26, 255, 102, 0.25);
+        }
+
+        .cart-button, .delete-button, .payment-button, .promo-button {
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.2s;
+        }
+
+        .cart-button {
+            padding: 9px 14px;
+            border: 1px solid #333333;
+            background: #101010;
+            color: #cccccc;
+        }
+
+        .cart-button:hover {
+            background: #1aff66;
+            border-color: #1aff66;
+            color: #000000;
+            transform: translateY(-1px);
+        }
+
+        .delete-button {
+            padding: 9px 14px;
+            border: 1px solid #5c2020;
+            background: #1a1010;
+            color: #ff7777;
+        }
+
+        .delete-button:hover {
+            background: #dc3545;
+            border-color: #dc3545;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            color: #777777;
+            font-size: 1.1rem;
+            border: 1px dashed #333333;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .cart-summary {
+            border-top: 1px solid #292929;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-label { color: #888888; font-size: 1rem; }
+
+        .total-price {
+            color: #1aff66;
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-shadow: 0 0 6px rgba(26, 255, 102, 0.3);
+        }
+
+        .payment-section { margin-top: 25px; display: flex; justify-content: flex-end; }
+
+        .payment-button {
+            padding: 12px 25px;
+            border: 1px solid #1aff66;
+            background: #1aff66;
+            color: #000000;
+            font-size: 1rem;
+        }
+
+        .payment-button:hover {
+            background: #66ff99;
+            box-shadow: 0 0 12px rgba(26, 255, 102, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .login-warning {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #66551a;
+            border-radius: 8px;
+            background: #18150a;
+            color: #ffc107;
+            text-align: center;
+        }
+
+        .promo-section {
+            margin-top: 30px;
+            padding: 25px;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            background: #151515;
+        }
+
+        .promo-title { color: #ffffff; font-size: 1.1rem; font-weight: bold; margin-bottom: 12px; }
+
+        .promo-form { display: flex; align-items: center; gap: 10px; margin: 0; }
+
+        .promo-input {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #333333;
+            background: #0d0d0d;
+            color: #ffffff;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .promo-input:focus {
+            border-color: #1aff66;
+            box-shadow: 0 0 6px rgba(26, 255, 102, 0.25);
+        }
+
+        .promo-input::placeholder { color: #777777; }
+
+        .promo-button {
+            padding: 10px 18px;
+            border: 1px solid #1aff66;
+            background: #101010;
+            color: #1aff66;
+        }
+
+        .promo-button:hover {
+            background: #1aff66;
+            border-color: #1aff66;
+            color: #000000;
+            transform: translateY(-1px);
+            box-shadow: 0 0 10px rgba(26, 255, 102, 0.25);
+        }
+
+        .payment-message { margin-top: 20px; padding: 15px; border-radius: 8px; text-align: center; font-weight: bold; }
+        .payment-error { background: #241010; border: 1px solid #dc3545; color: #ff7777; }
+        .payment-success { background: #0d2415; border: 1px solid #28a745; color: #66ff99; }
+        .payment-cancel { background: #18150a; border: 1px solid #ffc107; color: #ffc107; }
+
+        @media (max-width: 600px) {
+            .cart-item { flex-direction: column; align-items: stretch; }
+            .quantity-form { width: 100%; }
+            .quantity-input { flex: 1; }
+            .cart-button, .delete-button { width: 100%; }
+            .cart-summary { flex-direction: column; align-items: flex-end; gap: 10px; }
+            .payment-section { justify-content: stretch; }
+            .payment-button { width: 100%; }
+            .promo-form { flex-direction: column; align-items: stretch; }
+            .promo-input, .promo-button { width: 100%; }
+        }
+
+    </style>
+
+
+    <div class="basket-page"
+         th:with="lines=${cartLines != null and !cartLines.isEmpty() ? cartLines : unloggedCartLines}">
+
+        <h1 class="basket-title" th:text="#{cart}">Panier</h1>
+
+
+        <ul class="cart-list" th:if="${lines != null and !lines.isEmpty()}">
+
+            <li class="cart-item" th:each="line : ${lines}">
+
+                <div class="product-info">
+                    <div class="product-name" th:text="${line.product.label.label}">Nom du produit</div>
+                    <div class="product-price" th:text="${line.product.prix} + '€'">0€</div>
+                </div>
+
+                <form th:action="@{/cart/update}" method="post" class="quantity-form">
+                    <input type="hidden" name="productId" th:value="${line.product.id}" />
+                    <input type="number" name="quantity" th:value="${line.stock}" min="1" class="quantity-input" />
+                    <button type="submit" class="cart-button" th:text="#{update}">Update</button>
+                </form>
+
+                <form th:action="@{/cart/delete}" method="post"
+                      th:with="lineIdToSend=${cartLines != null and !cartLines.isEmpty() ? line.id : line.product.id}">
+                    <input type="hidden" name="cartLineToDeleteId" th:value="${lineIdToSend}" />
+                    <button type="submit"
+                            class="delete-button"
+                            th:onclick="'return confirm(\'' + #messages.msg('confirmDelete') + '\');'"
+                            th:text="#{delete}">Delete</button>
+                </form>
+
+            </li>
+
+        </ul>
+
+        <div class="empty-cart" th:unless="${lines != null and !lines.isEmpty()}" th:text="#{emptyCart}">
+            Panier vide
+        </div>
+
+
+        <div class="cart-summary">
+            <span class="total-label">Total</span>
+            <span class="total-price" th:text="${total} + '€'">0€</span>
+        </div>
+
+
+        <div class="payment-section" th:if="${lines != null and !lines.isEmpty() and loggedUser != null}">
+            <form action="/NerdGamerz/pay" method="get">
+                <input type="hidden" name="amount" th:value="${total}" />
+                <button type="submit" class="payment-button" th:text="#{pay}">Payer</button>
+            </form>
+        </div>
+
+
+        <div class="login-warning" th:if="${loggedUser == null and lines != null and !lines.isEmpty()}" th:text="#{loginToCheckout}">
+            Connectez-vous pour finaliser
+        </div>
+
+
+        <div class="promo-section" th:if="${lines != null and !lines.isEmpty()}">
+            <div class="promo-title" th:text="#{promocode}">Code promo</div>
+            <form action="/NerdGamerz/cart" method="get" class="promo-form">
+                <input type="text"
+                       name="code"
+                       class="promo-input"
+                       placeholder="Code promotion"
+                       th:value="${param.code != null ? param.code[0] : ''}" />
+                <button type="submit" class="promo-button" th:text="#{use}">Utiliser</button>
+            </form>
+        </div>
+
+
+        <div class="payment-message payment-error" th:if="${param.error != null}" th:text="#{payementfailed}">Erreur</div>
+        <div class="payment-message payment-success" th:if="${param.success != null}" th:text="#{payementsuccess}">Succès</div>
+        <div class="payment-message payment-cancel" th:if="${param.cancel != null}" th:text="#{payementcancel}">Annulé</div>
+
+    </div>
+
+</div>
+</body>
+</html>
