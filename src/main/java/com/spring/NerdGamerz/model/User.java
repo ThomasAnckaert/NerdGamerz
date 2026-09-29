@@ -3,9 +3,9 @@ package com.spring.NerdGamerz.model;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import javax.validation.constraints.Email;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Size;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.Collection;
 
@@ -17,6 +17,7 @@ public class User implements UserDetails {
     private String phone;
     private String deliveryAddress;
     private Integer id;
+    @Email
     private String email;
     private Boolean enabled;
     private String passwordConfirm;
@@ -61,7 +62,7 @@ public class User implements UserDetails {
         if(firstname.isEmpty() || firstname == null) throw new Exception("Firstname is required");
         if(password.isEmpty() || password == null) throw new Exception("Password is required");
         if(email.isEmpty() || email == null) throw new Exception("Email is required");
-        if(!email.contains("@") || !email.contains(".")) throw new Exception("Email format is invalid");
+        //if(!email.contains("@") || !email.contains(".")) throw new Exception("Email format is invalid");
         if(password.length() < 8 || password.length() > 20) throw new Exception("Password must be between 8 and 20 characters");
         if(!password.equals(passwordConfirm)) throw new Exception("Passwords must be the same");
         return true;

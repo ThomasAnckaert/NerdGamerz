@@ -3,15 +3,14 @@ package com.spring.NerdGamerz.service;
 import com.spring.NerdGamerz.data_access.dao.*;
 import com.spring.NerdGamerz.model.*;
 import com.spring.NerdGamerz.model.*;
+import jakarta.servlet.http.HttpSession;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import com.spring.NerdGamerz.data_access.dao.CartDataAccess;
 import com.spring.NerdGamerz.data_access.dao.CartLineDataAccess;
 import com.spring.NerdGamerz.data_access.dao.ProductDataAccess;
 import com.spring.NerdGamerz.data_access.dao.UserDataAccess;
 import com.spring.NerdGamerz.model.*;
-
-import javax.servlet.http.HttpSession;
-import javax.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 

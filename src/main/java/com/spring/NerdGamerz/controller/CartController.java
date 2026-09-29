@@ -4,6 +4,7 @@ import com.spring.NerdGamerz.data_access.dao.CartDao;
 import com.spring.NerdGamerz.model.*;
 import com.spring.NerdGamerz.service.CartService;
 import com.spring.NerdGamerz.service.PromocodeService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -13,7 +14,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import javax.servlet.http.HttpSession;
 import java.util.List;
 
 @Controller

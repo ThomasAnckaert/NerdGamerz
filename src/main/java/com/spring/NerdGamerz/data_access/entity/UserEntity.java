@@ -1,8 +1,8 @@
 package com.spring.NerdGamerz.data_access.entity;
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
-@Table(name = "\"user\"")
+@Table(name = "`user`")
 public class UserEntity {
     @Column
     @Id

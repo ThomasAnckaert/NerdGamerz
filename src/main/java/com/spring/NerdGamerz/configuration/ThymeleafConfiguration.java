@@ -9,6 +9,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.CookieLocaleResolver;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 
+import java.time.Duration;
 import java.util.Locale;
 
 @Configuration
@@ -20,16 +21,15 @@ public class ThymeleafConfiguration implements WebMvcConfigurer {
         r.setDefaultEncoding("UTF-8");
         r.setBasenames("translations/general");
         r.setUseCodeAsDefaultMessage(true);
-        r.setDefaultLocale(new Locale("en"));
+        r.setDefaultLocale(Locale.ENGLISH);
         return r;
     }
 
     @Bean
     public LocaleResolver localeResolver(){
-        CookieLocaleResolver c = new CookieLocaleResolver();
-        c.setDefaultLocale(new Locale("en"));
-        c.setCookieName("languageCookie");
-        c.setCookieMaxAge(-1);
+        CookieLocaleResolver c = new CookieLocaleResolver("languageCookie");
+        c.setDefaultLocale(Locale.ENGLISH);
+        c.setCookieMaxAge(Duration.ofMillis(-1));
         return c;
     }
 

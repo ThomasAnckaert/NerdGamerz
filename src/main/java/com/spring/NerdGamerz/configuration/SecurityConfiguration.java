@@ -2,14 +2,10 @@ package com.spring.NerdGamerz.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.ProviderManager;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -17,40 +13,41 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfiguration {
     private static final String LOGIN_PAGE = "/login";
-    private static final String[] AUTHORIZED_ANYBODY = new String[]{"/","/login", "/register","/home","/description","/cart/**", "/products/**", "/products/add/**", "/company"};
-    private LoginSuccessConfiguration succesHandler;
+    private static final String[] AUTHORIZED_ANYBODY = new String[]{"/", "/login", "/register", "/home", "/description", "/cart/**", "/products/**", "/products/add/**", "/company"};
+    private static final String[] AUTHORIZED_ADMIN = new String[]{"/admin"};
 
-    public SecurityConfiguration(LoginSuccessConfiguration succesHandler) {
-        this.succesHandler = succesHandler;
+    private final CartMergingSuccessHandlerConfiguration successHandler;
+
+    public SecurityConfiguration(CartMergingSuccessHandlerConfiguration successHandler) {
+        this.successHandler = successHandler;
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
-        http.csrf(Customizer.withDefaults());
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .authorizeRequests()
-                .antMatchers(AUTHORIZED_ANYBODY).permitAll()
-                .anyRequest().authenticated()
-                .and()
-                .formLogin()
-                .usernameParameter("email")
-                .successHandler(succesHandler)
-                .loginPage(LOGIN_PAGE)
-                .permitAll()
-                .and()
-                .logout()
-                .permitAll();
+                .csrf(Customizer.withDefaults())
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(AUTHORIZED_ANYBODY).permitAll()
+                        .requestMatchers(AUTHORIZED_ADMIN).hasRole("ADMIN")
+                        .anyRequest().authenticated()
+                )
+                .formLogin(login -> login
+                        .successHandler(successHandler)
+                        .loginPage(LOGIN_PAGE)
+                        .permitAll()
+                        .usernameParameter("email")
+                )
+                .logout(logout -> logout
+                        .logoutSuccessUrl("/")
+                        .invalidateHttpSession(true)
+                        .permitAll()
+                );
+
         return http.build();
     }
+
     @Bean
-    public AuthenticationManager manager(UserDetailsService service, PasswordEncoder encoder){
-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
-        provider.setUserDetailsService(service);
-        provider.setPasswordEncoder(encoder);
-        return new ProviderManager(provider);
-    }
-    @Bean
-    public PasswordEncoder passwordEncoder(){
-        return new BCryptPasswordEncoder();
+    public static PasswordEncoder passwordEncoder() {
+        return Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8();
     }
 }
