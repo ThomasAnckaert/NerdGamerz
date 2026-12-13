@@ -30,7 +30,7 @@ CREATE TABLE "user" (
 );
 
 INSERT INTO "user"(firstname, lastname, password, email, phone, delivery_address)
-VALUES ('gerard', 'boule', '$argon2id$v=19$m=16384,t=2,p=1$NjyllJizTtbRoGkBDpGCVw$NaCAJZEtaPw+KFO56KzAJROVzhOyrE59yqUKNe38kiA', 'gerard.boule@gmail.com', '0000 00 00 00', 'Rue de la Boule 0'); -- Password = boule
+VALUES ('gerard', 'boule', '$argon2id$v=19$m=16384,t=2,p=1$NjyllJizTtbRoGkBDpGCVw$NaCAJZEtaPw+KFO56KzAJROVzhOyrE59yqUKNe38kiA', 'gerard.boule@gmail.com', '0000 00 00 00', 'Rue de la Boule 0'); -- Password = boule123
 
 UPDATE "user"
 SET authority_id = 2
