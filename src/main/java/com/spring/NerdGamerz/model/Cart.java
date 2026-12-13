@@ -5,12 +5,14 @@ public class Cart {
     private User customer;
     private boolean isPaid;
     private Promocode promocode;
+    private Double paidPrice;
 
-    public Cart(Integer id, User customer, boolean isPaid, Promocode promocode) {
+    public Cart(Integer id, User customer, boolean isPaid, Promocode promocode, Double paidPrice) {
         this.id = id;
         this.customer = customer;
         this.isPaid = isPaid;
         this.promocode = promocode;
+        this.paidPrice = paidPrice;
     }
 
     public Cart(Integer id, User customer, boolean isPaid) {
@@ -18,6 +20,7 @@ public class Cart {
         this.customer = customer;
         this.isPaid = isPaid;
         this.promocode = null;
+        this.paidPrice = null;
     }
 
     public Cart() {
@@ -57,5 +60,13 @@ public class Cart {
 
     public void setPaid(boolean paid) {
         isPaid = paid;
+    }
+
+    public Double getPaidPrice() {
+        return paidPrice;
+    }
+
+    public void setPaidPrice(Double paidPrice) {
+        this.paidPrice = paidPrice;
     }
 }

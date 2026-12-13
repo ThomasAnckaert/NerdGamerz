@@ -108,10 +108,11 @@ public class CartService {
         }
     }
 
-    public void setCartAsPaid(Integer userId){
+    public void setCartAsPaid(Integer userId, Double paidPrice){
         Cart c = cda.getCurrentCart(userId);
         if(c != null){
             c.setPaid(true);
+            c.setPaidPrice(paidPrice);
             cda.editCart(c);
         }
         List<CartLine> cls = clda.findByCartId(c.getId());

@@ -19,14 +19,14 @@ public class CartConverter {
 
     public Cart returnModel(CartEntity ce){
         if(ce != null){
-            return new Cart(ce.getId(), ue.returnModel(ce.getCustomer()), ce.isIs_paid(), pc.returnModel(ce.getPromocode()));
+            return new Cart(ce.getId(), ue.returnModel(ce.getCustomer()), ce.isIs_paid(), pc.returnModel(ce.getPromocode()), ce.getPaidPrice());
         }
         return null;
     }
 
     public CartEntity returnEntity(Cart c){
         if(c != null){
-            return new CartEntity(c.getId(), ue.returnEntity(c.getCustomer()), c.isPaid(), pc.returnEntity(c.getPromocode()));
+            return new CartEntity(c.getId(), ue.returnEntity(c.getCustomer()), c.isPaid(), pc.returnEntity(c.getPromocode()), c.getPaidPrice());
         }
         return null;
     }

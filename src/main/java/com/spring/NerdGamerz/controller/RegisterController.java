@@ -28,8 +28,6 @@ public class RegisterController {
 
     @RequestMapping(method = RequestMethod.POST)
     public String sendRegisterInfos(@Valid @ModelAttribute("user") User user, BindingResult b, Model model){
-        System.out.println(user.getPasswordConfirm());
-        System.out.println(user.getPassword());
         if(b.hasErrors()){
             model.addAttribute("error", b.getFieldErrors().get(0));
             return "register";

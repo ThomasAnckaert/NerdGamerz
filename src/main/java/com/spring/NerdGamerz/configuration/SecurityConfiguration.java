@@ -2,6 +2,8 @@ package com.spring.NerdGamerz.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
+import org.springframework.security.access.hierarchicalroles.RoleHierarchyImpl;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -14,7 +16,7 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfiguration {
     private static final String LOGIN_PAGE = "/login";
     private static final String[] AUTHORIZED_ANYBODY = new String[]{"/", "/login", "/register", "/home", "/description", "/cart/**", "/products/**", "/products/add/**", "/company"};
-    private static final String[] AUTHORIZED_ADMIN = new String[]{"/admin"};
+    private static final String[] AUTHORIZED_ADMIN = new String[]{"/admin/**"};
 
     private final CartMergingSuccessHandlerConfiguration successHandler;
 
@@ -49,5 +51,10 @@ public class SecurityConfiguration {
     @Bean
     public static PasswordEncoder passwordEncoder() {
         return Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8();
+    }
+
+    @Bean
+    static RoleHierarchy roleHierarchy() {
+        return RoleHierarchyImpl.fromHierarchy("ROLE_ADMIN > ROLE_USER");
     }
 }

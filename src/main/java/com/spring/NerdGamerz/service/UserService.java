@@ -55,4 +55,9 @@ public class UserService {
     public User findByEmail(String email){
         return dao.findByEmail(email);
     }
+
+    public List<User> findAll(){
+        return dao.getAllUsers();
+    }
+
 }

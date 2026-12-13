@@ -15,14 +15,18 @@ public class CartEntity {
     private UserEntity customer;
     @Column(name="is_paid")
     private boolean isPaid;
+    @Column(name="paid_price")
+    private Double paidPrice;
     @JoinColumn(name="promocode")
     @ManyToOne(optional = true)
     private PromocodeEntity promocode;
-    public CartEntity(Integer id, UserEntity customer, boolean isPaid, PromocodeEntity promocode) {
+
+    public CartEntity(Integer id, UserEntity customer, boolean isPaid, PromocodeEntity promocode, Double paidPrice) {
         this.id = id;
         this.customer = customer;
         this.isPaid = isPaid;
         this.promocode = promocode;
+        this.paidPrice = paidPrice;
     }
 
     public CartEntity() {
@@ -30,6 +34,15 @@ public class CartEntity {
         this.customer = null;
         this.isPaid = false;
         this.promocode = null;
+        this.paidPrice = null;
+    }
+
+    public Double getPaidPrice() {
+        return paidPrice;
+    }
+
+    public void setPaidPrice(Double paidPrice) {
+        this.paidPrice = paidPrice;
     }
 
     public Integer getId() {

@@ -380,7 +380,7 @@ class CartServiceTest {
         when(uda.findById(user.getId()))
                 .thenReturn(user);
 
-        cartService.setCartAsPaid(user.getId());
+        cartService.setCartAsPaid(user.getId(), cart.getPaidPrice());
 
         assertTrue(cart.isPaid());
 

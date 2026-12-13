@@ -44,4 +44,9 @@ public class CartDao implements CartDataAccess{
         }
         return cc.returnModel(repo.findByCustomerIdAndIsPaidFalse(userId));
     }
+
+    public void setPaidPrice(Double paidPrice){
+
+    }
+
 }

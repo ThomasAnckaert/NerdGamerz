@@ -25,7 +25,7 @@ public class PaypalService {
         Transaction t = new Transaction();
         t.setDescription(description);
         t.setAmount(amount);
-        t.setCustom("CLIENT_ID=" + userId);
+        t.setCustom("CLIENT_ID=" + userId + ";TOTAL_PAID=" + total);
 
         List<Transaction> transactions = new ArrayList<>();
         transactions.add(t);

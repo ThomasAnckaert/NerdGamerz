@@ -61,8 +61,9 @@ public class PaypalController {
             if("approved".equals(p.getState())){
                 Transaction t = p.getTransactions().get(0);
                 String custom = t.getCustom();
-                Integer clientId = Integer.parseInt(custom.split("=")[1]);
-                cs.setCartAsPaid(clientId);
+                Integer clientId = Integer.parseInt(custom.split(";")[0].split("=")[1]);
+                Double paidPrice = Double.parseDouble(custom.split(";")[1].split("=")[1]);
+                cs.setCartAsPaid(clientId, paidPrice);
                 return "redirect:/cart?success";
             }
         } catch (Exception e){

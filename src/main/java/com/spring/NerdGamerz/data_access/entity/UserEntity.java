@@ -1,6 +1,7 @@
 package com.spring.NerdGamerz.data_access.entity;
 import jakarta.persistence.*;
 
+@org.hibernate.annotations.DynamicInsert
 @Entity
 @Table(name = "`user`")
 public class UserEntity {
@@ -22,6 +23,9 @@ public class UserEntity {
     private String email;
     @Column(unique = true)
     private boolean enabled;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "authority_id")
+    private AuthorityEntity authority;
 
     public UserEntity(Integer id, String email, String deliveryAddress, String phone, String password, String lastname, String firstname) {
         this.id = id;
@@ -101,4 +105,9 @@ public class UserEntity {
     public void setPassword(String password) {
         this.password = password;
     }
+
+    public AuthorityEntity getAuthority() { return authority; }
+
+    public void setAuthority(AuthorityEntity authority) { this.authority = authority; }
+
 }
