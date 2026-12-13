@@ -117,12 +117,12 @@
                 </div>
 
                 <input type="submit" class="update-user-button" th:value="#{editTitle}"/>
+                <input type="submit" class="update-user-button" th:value="#{editTitle}"/>
 
+                <div class="update-user-error" th:if="${#fields.hasErrors('*')}">
+                    <p th:each="err : ${#fields.errors('*')}" th:text="${err}"></p>
+                </div>
             </form>
-
-
-            <div class="update-user-error" th:if="${#fields.hasErrors()}" th:text="${#fields.errors('password')}"></div>
-
         </div>
 
     </div>
