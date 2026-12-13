@@ -1,3 +1,5 @@
+package com.spring.NerdGamerz;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 
